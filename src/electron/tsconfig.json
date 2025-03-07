@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    // Require strict types (null-safe)
+    "strict": true,
+    // Tell Typescript to generate ESM Syntax
+    "target": "ESNext",
+    // Tell Typescript to generate ESM Syntax as input (including .js file imports)
+    "module": "NodeNext",
+    // Define where to put generated JS
+    "outDir": "../../dist-electron",
+    // Igonre errors from dependencies
+    "skipLibCheck": true
+  }
+}
