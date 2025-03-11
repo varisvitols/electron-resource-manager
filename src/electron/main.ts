@@ -16,5 +16,5 @@ app.on('ready', () => {
     mainWindow.loadFile(path.join(app.getAppPath(), '/dist-react/index.html'));
   }
 
-  pollResurces();
+  pollResurces(mainWindow);
 });
