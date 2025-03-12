@@ -2,6 +2,7 @@ import osUtils from 'os-utils';
 import os from 'os';
 import fs from 'fs';
 import { BrowserWindow } from 'electron';
+import { ipcWebContentsSend } from './util.js';
 
 const POLLING_INTERVAL = 500;
 
@@ -11,7 +12,7 @@ export function pollResurces(mainWindow: BrowserWindow) {
     const ramUsage = getRamUsage();
     const storageData = getStorageData();
     // console.log({ cpuUsage, ramUsage, storageUsage: storageData.usage });
-    mainWindow.webContents.send('statistics', {
+    ipcWebContentsSend('statistics', mainWindow.webContents, {
       cpuUsage,
       ramUsage,
       storageUsage: storageData.usage,
@@ -27,7 +28,7 @@ export function getStaticData() {
   return { totalStorage, cpuModel, totalMemoryGB };
 }
 
-function getCpuUsage() {
+function getCpuUsage(): Promise<number> {
   return new Promise((resolve) => {
     osUtils.cpuUsage(resolve);
   });
